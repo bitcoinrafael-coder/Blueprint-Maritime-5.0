@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprint Maritime 5.0 - Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef3f8;
+            color: #1c1c1c;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #041f33, #0b3d5c);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        nav {
+            background: #0b3d5c;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: #4da6ff;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #041f33, #1a5a8a);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4da6ff;
+            color: white;
+            padding: 12px 30px;
+            margin: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #3d8fe6;
+            transform: translateY(-2px);
+        }
+        
+        .btn-green {
+            background: #28a745;
+        }
+        
+        .btn-green:hover {
+            background: #218838;
+        }
+        
+        section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: #041f33;
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #4da6ff;
+            padding-bottom: 10px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #4da6ff;
+        }
+        
+        .card h3 {
+            color: #041f33;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .hint {
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        .link-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        .link-section h3 {
+            color: #041f33;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .link-card {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4da6ff;
+            transition: all 0.3s;
+        }
+        
+        .link-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .link-card h4 {
+            color: #041f33;
+            margin-bottom: 8px;
+        }
+        
+        .link-card a {
+            color: #4da6ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .link-card a:hover {
+            text-decoration: underline;
+        }
+        
+        .link-card p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        
+        .country-badge {
+            background: #041f33;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #041f33, #0b3d5c);
+            color: white;
+            padding: 25px;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .modal-header h2 {
+            color: white;
+            border: none;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .close {
+            color: white;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #4da6ff;
+        }
+        
+        .modal-body {
+            padding: 30px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .modal-body h3 {
+            color: #041f33;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-body p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .modal-body ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .modal-body li {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #28a745;
+        }
+        
+        footer {
+            background: #041f33;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 28px;
+            }
+            
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🚢 Blueprint Maritime 5.0</h1>
+        <p>Kertas Putih Strategis Nasional Indonesia</p>
+    </header>
+
+    <nav>
+        <a href="#tata-kelola">Tata Kelola</a>
+        <a href="#arsitektur">Arsitektur</a>
+        <a href="#keamanan">Keamanan</a>
+        <a href="#referensi">Referensi Global</a>
+    </nav>
+
+    <div class="hero">
+        <h2>⚓ BLUEPRINT MARITIME 5.0</h2>
+        <p>Kerangka Strategis Nasional untuk Ekosistem Autonomous Kapal, Pelabuhan & Industri Maritim Berbasis Tata Kelola Berpusat pada Manusia</p>
+        <p><strong>Rafael Sukirno</strong><br>The Maritime Survival Teams – Surabaya, Indonesia</p>
+        <a href="#tata-kelola" class="btn">📖 Mulai Eksplorasi</a>
+        <a href="#referensi" class="btn btn-green">🌍 Lihat Referensi Global</a>
+    </div>
+
+    <section>
+        <h2>📋 Ringkasan Eksekutif</h2>
+        <p>Blueprint Maritime 5.0 merupakan transformasi nasional dari sistem otomasi 4.0 menuju ekosistem autonomous berbasis supervisi manusia. Model ini membagi arsitektur nasional menjadi dua pilar utama: <strong>ROC</strong> sebagai National Design & Optimization Authority dan <strong>RCC</strong> sebagai Operational Human Supervisory Layer.</p>
+        <p><strong>Tujuan utama:</strong> meningkatkan keselamatan, efisiensi logistik, daya saing global, dan kemandirian teknologi maritim Indonesia melalui integrasi AI, IoT, dan human oversight.</p>
+    </section>
+
+    <section id="tata-kelola">
+        <h2>🏛️ Model Tata Kelola Nasional</h2>
+        <p><strong>Klik pada setiap card untuk melihat detail referensi global</strong></p>
+        
+        <div class="grid">
+            <div class="card" onclick="openModal('roc')">
+                <div class="card-icon">🎓</div>
+                <h3>ROC Authority</h3>
+                <p><strong>Remote Operations Center</strong> - Berbasis kampus teknik nasional sebagai pusat desain, simulasi, dan validasi algoritma. ROC mengembangkan sistem optimasi dan digital twin untuk seluruh ekosistem maritim.</p>
+                <p class="hint">🔍 Klik untuk melihat referensi global</p>
+            </div>
+
+            <div class="card" onclick="openModal('rcc')">
+                <div class="card-icon">⚓</div>
+                <h3>RCC Authority</h3>
+                <p><strong>Remote Control Center</strong> - Berbasis Poltekpel & institusi vokasi sebagai pusat pengendalian dan override nasional. RCC memastikan supervisi manusia dalam setiap keputusan kritis autonomous.</p>
+                <p class="hint">🔍 Klik untuk melihat referensi global</p>
+            </div>
+
+            <div class="card" onclick="openModal('cert')">
+                <div class="card-icon">📜</div>
+                <h3>Certification Board</h3>
+                <p>Lembaga sertifikasi operator autonomous & supervisor nasional. Bertanggung jawab atas standar kompetensi, audit sistem, dan compliance verification.</p>
+                <p class="hint">🔍 Klik untuk melihat referensi global</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="arsitektur">
+        <h2>🏗️ Arsitektur Sistem Nasional</h2>
+        <p><strong>Klik pada setiap komponen untuk detail teknologi</strong></p>
+        
+        <div class="grid">
+            <div class="card" onclick="openModal('sensors')">
+                <div class="card-icon">📡</div>
+                <h3>Ship & Port Sensors</h3>
+                <p>Sistem sensor IoT untuk monitoring real-time kondisi kapal dan pelabuhan.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+
+            <div class="card" onclick="openModal('data')">
+                <div class="card-icon">🏭</div>
+                <h3>Industrial Maritime Data</h3>
+                <p>Pengumpulan dan integrasi data operasional dari industri maritim.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+
+            <div class="card" onclick="openModal('optimization')">
+                <div class="card-icon">🧠</div>
+                <h3>ROC Optimization Engine</h3>
+                <p>Mesin optimasi berbasis AI untuk route planning dan resource allocation.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+
+            <div class="card" onclick="openModal('twin')">
+                <div class="card-icon">🎯</div>
+                <h3>Risk Simulation & Digital Twin</h3>
+                <p>Digital twin technology untuk simulasi dan risk assessment.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="keamanan">
+        <h2>🛡️ Keamanan Nasional & Mitigasi Risiko</h2>
+        <p><strong>Klik untuk melihat standar internasional</strong></p>
+        
+        <div class="grid">
+            <div class="card" onclick="openModal('redundant')">
+                <div class="card-icon">🔒</div>
+                <h3>Redundant Infrastructure</h3>
+                <p>Jaringan redundan dengan backup system untuk memastikan kontinuitas operasional bahkan saat gangguan sistem utama.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+
+            <div class="card" onclick="openModal('fallback')">
+                <div class="card-icon">🔧</div>
+                <h3>Manual Fallback Mode</h3>
+                <p>Kemampuan override manual penuh dari RCC untuk mengambil alih kendali dalam situasi darurat atau anomali sistem.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+
+            <div class="card" onclick="openModal('cyber')">
+                <div class="card-icon">🛡️</div>
+                <h3>Cyber Defense Layer</h3>
+                <p>Sistem pertahanan siber berlapis meliputi firewall, intrusion detection, encryption, dan real-time threat monitoring.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+
+            <div class="card" onclick="openModal('audit')">
+                <div class="card-icon">📊</div>
+                <h3>AI Audit & Logging</h3>
+                <p>Sistem audit komprehensif yang merekam setiap keputusan AI untuk transparansi, akuntabilitas, dan continuous improvement.</p>
+                <p class="hint">🔍 Klik untuk detail</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="referensi">
+        <h2>🌍 Referensi Global Maritime 5.0</h2>
+        
+        <div class="link-section">
+            <h3>🏛️ Organisasi & Standar Internasional</h3>
+            
+            <div class="link-card">
+                <span class="country-badge">🇬🇧 INTERNATIONAL</span>
+                <h4>IMO - International Maritime Organization</h4>
+                <a href="https://www.imo.org/" target="_blank">https://www.imo.org/</a>
+                <p>Badan PBB yang mengatur standar keselamatan maritim global, termasuk regulasi untuk autonomous shipping dan unmanned vessels.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇨🇭 SWITZERLAND</span>
+                <h4>ISO TC8 - Ships and Marine Technology</h4>
+                <a href="https://www.iso.org/committee/45776.html" target="_blank">https://www.iso.org/committee/45776.html</a>
+                <p>Komite teknis ISO untuk standardisasi teknologi maritim, otomasi kapal, dan sistem navigasi autonomous.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇫🇷 FRANCE</span>
+                <h4>IALA - International Association of Marine Aids</h4>
+                <a href="https://www.iala-aism.org/" target="_blank">https://www.iala-aism.org/</a>
+                <p>Asosiasi global untuk aids to navigation, standardisasi VTS, dan infrastruktur e-Navigation.</p>
+            </div>
+        </div>
+
+        <div class="link-section">
+            <h3>🚢 Proyek Kapal Autonomous Global</h3>
+            
+            <div class="link-card">
+                <span class="country-badge">🇳🇴 NORWAY</span>
+                <h4>Yara Birkeland</h4>
+                <a href="https://www.yara.com/" target="_blank">https://www.yara.com/</a>
+                <p>Kapal kontainer autonomous pertama di dunia yang beroperasi secara komersial, zero-emission electric propulsion sejak 2022.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇫🇮 FINLAND</span>
+                <h4>ONE Sea - Autonomous Maritime Ecosystem</h4>
+                <a href="https://www.oneseaecosystem.net/" target="_blank">https://www.oneseaecosystem.net/</a>
+                <p>Ekosistem kolaboratif untuk autonomous shipping dengan fokus pada human-centric governance dan regulatory framework.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇬🇧 UK / 🇺🇸 USA</span>
+                <h4>Mayflower Autonomous Ship</h4>
+                <a href="https://mas400.com/" target="_blank">https://mas400.com/</a>
+                <p>Proyek riset IBM & ProMare untuk kapal research vessel autonomous yang melintasi Atlantik tanpa awak menggunakan AI.</p>
+            </div>
+        </div>
+
+        <div class="link-section">
+            <h3>🏗️ Smart Ports & Digital Twins</h3>
+            
+            <div class="link-card">
+                <span class="country-badge">🇳🇱 NETHERLANDS</span>
+                <h4>Port of Rotterdam</h4>
+                <a href="https://www.portofrotterdam.com/" target="_blank">https://www.portofrotterdam.com/</a>
+                <p>Pelabuhan terbesar Eropa dengan digital twin technology, IoT sensors, dan AI-powered traffic management system.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇸🇬 SINGAPORE</span>
+                <h4>Maritime Port Authority of Singapore</h4>
+                <a href="https://www.mpa.gov.sg/" target="_blank">https://www.mpa.gov.sg/</a>
+                <p>Next Generation Port 2030 dengan full automation, autonomous vessels support, dan intelligent traffic system.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇩🇪 GERMANY</span>
+                <h4>Port of Hamburg - smartPORT</h4>
+                <a href="https://www.smartport.hamburg/" target="_blank">https://www.smartport.hamburg/</a>
+                <p>Solusi digitalisasi komprehensif meliputi traffic flow optimization, environmental monitoring, dan blockchain logistics.</p>
+            </div>
+        </div>
+
+        <div class="link-section">
+            <h3>🔬 Teknologi & Platform Provider</h3>
+            
+            <div class="link-card">
+                <span class="country-badge">🇫🇮 FINLAND</span>
+                <h4>Wärtsilä Autonomous Solutions</h4>
+                <a href="https://www.wartsila.com/marine/" target="_blank">https://www.wartsila.com/marine/</a>
+                <p>Sistem navigasi autonomous, remote operation centers, dan intelligent engine control untuk maritime automation.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇳🇴 NORWAY</span>
+                <h4>Kongsberg Maritime</h4>
+                <a href="https://www.kongsberg.com/maritime/" target="_blank">https://www.kongsberg.com/maritime/</a>
+                <p>Autonomous technology untuk navigation, dynamic positioning, dan remote operation dengan AI integration.</p>
+            </div>
+
+            <div class="link-card">
+                <span class="country-badge">🇨🇭 SWITZERLAND</span>
+                <h4>ABB Marine & Ports</h4>
+                <a href="https://new.abb.com/marine" target="_blank">https://new.abb.com/marine</a>
+                <p>Sistem kontrol terintegrasi untuk smart shipping, automation, dan electric propulsion untuk zero-emission vessels.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>🚢 Blueprint Maritime 5.0 – Kertas Putih Strategis Nasional Indonesia</strong></p>
+        <p>📍 Rafael Sukirno | The Maritime Survival Teams – Surabaya, Indonesia</p>
+        <p style="margin-top: 20px;">© 2025 | Untuk kemajuan maritim Indonesia & kolaborasi global</p>
+    </footer>
+
+    <!-- Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <h2 id="modalTitle">Detail</h2>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            var modal = document.getElementById("myModal");
+            var title = document.getElementById("modalTitle");
+            var body = document.getElementById("modalBody");
+            
+            var content = {
+                'roc': {
+                    title: '🎓 ROC Authority - Remote Operations Center',
+                    body: `
+                        <h3>📖 Deskripsi Lengkap</h3>
+                        <p>ROC (Remote Operations Center) adalah pusat desain, simulasi, dan validasi algoritma yang berbasis di kampus teknik nasional. ROC bertanggung jawab untuk mengembangkan sistem optimasi dan digital twin untuk seluruh ekosistem maritim Indonesia.</p>
+                        
+                        <h3>🌍 Referensi Global & Contoh Implementasi</h3>
+                        <ul>
+                            <li>
+                                <strong>Kongsberg Maritime - Remote Operations Center (Norway)</strong><br>
+                                <a href="https://www.kongsberg.com/maritime/" target="_blank">kongsberg.com/maritime</a><br>
+                                Pusat kontrol untuk autonomous vessels dengan digital twin technology dan AI-powered decision support systems.
+                            </li>
+                            <li>
+                                <strong>Wärtsilä Voyage - Fleet Operations Centre (Finland)</strong><br>
+                                <a href="https://www.wartsila.com/marine/" target="_blank">wartsila.com/marine</a><br>
+                                Remote operation center untuk fleet monitoring, route optimization, dan predictive maintenance menggunakan AI.
+                            </li>
+                            <li>
+                                <strong>DNV Digital Twin Platform (Norway)</strong><br>
+                                <a href="https://www.dnv.com/maritime/" target="_blank">dnv.com/maritime</a><br>
+                                Platform digital twin untuk simulasi performance, risk assessment, dan optimization dalam maritime operations.
+                            </li>
+                        </ul>
+                        
+                        <h3>🔬 Teknologi Kunci</h3>
+                        <p>
+                        • Digital Twin Technology<br>
+                        • AI/ML Algorithms<br>
+                        • Sensor Fusion<br>
+                        • Optimization Engines<br>
+                        • Simulation Platforms
+                        </p>
+                    `
+                },
+                'rcc': {
+                    title: '⚓ RCC Authority - Remote Control Center',
+                    body: `
+                        <h3>📖 Deskripsi Lengkap</h3>
+                        <p>RCC (Remote Control Center) adalah pusat pengendalian operasional yang berbasis di Poltekpel dan institusi vokasi nasional. RCC memastikan supervisi manusia dalam setiap keputusan kritis autonomous dan memiliki kemampuan override manual penuh.</p>
+                        
+                        <h3>🌍 Referensi Global & Contoh Implementasi</h3>
+                        <ul>
+                            <li>
+                                <strong>VTS - Vessel Traffic Service (International)</strong><br>
+                                <a href="https://www.iala-aism.org/" target="_blank">iala-aism.org</a><br>
+                                Standar internasional untuk vessel traffic monitoring dan control center yang mengatur lalu lintas maritim.
+                            </li>
+                            <li>
+                                <strong>Port of Singapore - Next Gen Port Control Tower</strong><br>
+                                <a href="https://www.mpa.gov.sg/" target="_blank">mpa.gov.sg</a><br>
+                                Advanced control center dengan AI-assisted decision making dan remote vessel monitoring capabilities.
+                            </li>
+                            <li>
+                                <strong>Port of Rotterdam - Port Control Centre</strong><br>
+                                <a href="https://www.portofrotterdam.com/" target="_blank">portofrotterdam.com</a><br>
+                                Smart control center menggunakan digital twin dan real-time data untuk traffic optimization dan safety.
+                            </li>
+                        </ul>
+                        
+                        <h3>👨‍✈️ Standar Kompetensi Operator RCC</h3>
+                        <p>
+                        • STCW Convention - Sertifikasi pelaut internasional<br>
+                        • VTS Operator Certification - Sesuai IALA standards<br>
+                        • Autonomous Systems Training<br>
+                        • Emergency Response<br>
+                        • Cyber Security Awareness
+                        </p>
+                    `
+                },
+                'cert': {
+                    title: '📜 Certification Board',
+                    body: `
+                        <h3>📖 Deskripsi Lengkap</h3>
+                        <p>Certification Board adalah lembaga independen yang bertanggung jawab atas sertifikasi operator autonomous, supervisor, dan audit sistem. Board ini memastikan compliance dengan standar nasional dan internasional.</p>
+                        
+                        <h3>🌍 Referensi Global & Standar Sertifikasi</h3>
+                        <ul>
+                            <li>
+                                <strong>IMO - STCW Convention for Autonomous Ships</strong><br>
+                                <a href="https://www.imo.org/" target="_blank">imo.org</a><br>
+                                Konvensi internasional untuk standards of training, certification dan watchkeeping untuk seafarers.
+                            </li>
+                            <li>
+                                <strong>DNV Classification & Certification (Norway)</strong><br>
+                                <a href="https://www.dnv.com/maritime/" target="_blank">dnv.com/maritime</a><br>
+                                Classification society untuk autonomous ships dengan rules untuk design, construction, dan operations.
+                            </li>
+                            <li>
+                                <strong>Lloyd's Register - ShipRight Procedures (UK)</strong><br>
+                                <a href="https://www.lr.org/" target="_blank">lr.org</a><br>
+                                Certification framework untuk autonomous dan remotely operated vessels dengan focus pada safety.
+                            </li>
+                        </ul>
+                        
+                        <h3>📋 Standar Sertifikasi yang Diperlukan</h3>
+                        <p>
+                        • STCW Certification<br>
+                        • VTS Operator License<br>
+                        • Cyber Security Certification<br>
+                        • AI Systems Competency<br>
+                        • Emergency Response Training
+                        </p>
+                    `
+                },
+                'sensors': {
+                    title: '📡 Ship & Port Sensors',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Sistem sensor IoT untuk monitoring real-time kondisi kapal dan pelabuhan, meliputi radar, lidar, cameras, AIS, weather sensors, dan berbagai sensor navigasi lainnya.</p>
+                        
+                        <h3>🌍 Referensi Global</h3>
+                        <ul>
+                            <li>
+                                <strong>Furuno - Marine Electronics & Sensors (Japan)</strong><br>
+                                <a href="https://www.furuno.com/" target="_blank">furuno.com</a><br>
+                                Produsen radar maritim, GPS, dan sensor navigasi untuk autonomous vessels.
+                            </li>
+                            <li>
+                                <strong>Kongsberg - Sensor Systems (Norway)</strong><br>
+                                <a href="https://www.kongsberg.com/" target="_blank">kongsberg.com</a><br>
+                                Advanced sensor systems untuk positioning, survey, dan navigation.
+                            </li>
+                            <li>
+                                <strong>Thales - Maritime Surveillance (France)</strong><br>
+                                <a href="https://www.thalesgroup.com/" target="_blank">thalesgroup.com</a><br>
+                                Radar systems dan surveillance technology untuk maritime operations.
+                            </li>
+                        </ul>
+                    `
+                },
+                'data': {
+                    title: '🏭 Industrial Maritime Data',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Pengumpulan dan integrasi data operasional dari industri maritim, meliputi vessel performance, cargo data, maintenance records, fuel consumption, dan operational logs.</p>
+                        
+                        <h3>🌍 Referensi Global</h3>
+                        <ul>
+                            <li>
+                                <strong>IHS Markit - Maritime Data Analytics (UK)</strong><br>
+                                <a href="https://ihsmarkit.com/" target="_blank">ihsmarkit.com</a><br>
+                                Platform data analytics untuk vessel tracking, port calls, dan market intelligence.
+                            </li>
+                            <li>
+                                <strong>MarineTraffic - Vessel Tracking (Greece)</strong><br>
+                                <a href="https://www.marinetraffic.com/" target="_blank">marinetraffic.com</a><br>
+                                Global ship tracking system dengan real-time vessel positions dan voyage data.
+                            </li>
+                            <li>
+                                <strong>Windward - Maritime AI (Israel)</strong><br>
+                                <a href="https://windward.ai/" target="_blank">windward.ai</a><br>
+                                AI-powered maritime data analytics untuk risk assessment dan compliance.
+                            </li>
+                        </ul>
+                    `
+                },
+                'optimization': {
+                    title: '🧠 ROC Optimization Engine',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Mesin optimasi berbasis AI untuk route planning, fuel efficiency, fleet management, dan resource allocation menggunakan advanced algorithms dan machine learning.</p>
+                        
+                        <h3>🌍 Referensi Global</h3>
+                        <ul>
+                            <li>
+                                <strong>NAPA - Vessel Performance Optimization (Finland)</strong><br>
+                                <a href="https://www.napa.fi/" target="_blank">napa.fi</a><br>
+                                Software untuk vessel performance optimization dan operational efficiency.
+                            </li>
+                            <li>
+                                <strong>StormGeo - Route Optimization (Norway)</strong><br>
+                                <a href="https://www.stormgeo.com/" target="_blank">stormgeo.com</a><br>
+                                Weather routing dan fleet optimization services untuk shipping industry.
+                            </li>
+                            <li>
+                                <strong>ORCA AI - Autonomous Navigation (Israel)</strong><br>
+                                <a href="https://www.orca-ai.com/" target="_blank">orca-ai.com</a><br>
+                                AI-powered navigation systems untuk collision avoidance dan route optimization.
+                            </li>
+                        </ul>
+                    `
+                },
+                'twin': {
+                    title: '🎯 Risk Simulation & Digital Twin',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Digital twin technology untuk simulasi real-time, risk assessment, scenario testing, dan predictive maintenance sebelum implementasi di dunia nyata.</p>
+                        
+                        <h3>🌍 Referensi Global</h3>
+                        <ul>
+                            <li>
+                                <strong>Siemens Digital Twin (Germany)</strong><br>
+                                <a href="https://www.siemens.com/" target="_blank">siemens.com</a><br>
+                                Industrial digital twin solutions untuk simulation dan optimization.
+                            </li>
+                            <li>
+                                <strong>DNV Veracity - Digital Twin Platform (Norway)</strong><br>
+                                <a href="https://www.veracity.com/" target="_blank">veracity.com</a><br>
+                                Data platform dengan digital twin capabilities untuk maritime industry.
+                            </li>
+                            <li>
+                                <strong>IBM Maximo - Asset Management (USA)</strong><br>
+                                <a href="https://www.ibm.com/maximo/" target="_blank">ibm.com/maximo</a><br>
+                                Enterprise asset management dengan AI dan digital twin integration.
+                            </li>
+                        </ul>
+                    `
+                },
+                'redundant': {
+                    title: '🔒 Redundant Infrastructure',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Implementasi infrastruktur redundan dengan multiple backup systems untuk memastikan kontinuitas operasional bahkan dalam kondisi failure atau gangguan sistem.</p>
+                        
+                        <h3>🌍 Standar & Referensi</h3>
+                        <ul>
+                            <li>
+                                <strong>IALA Recommendation V-128 on VTS Equipment</strong><br>
+                                <a href="https://www.iala-aism.org/" target="_blank">iala-aism.org</a><br>
+                                Standards untuk redundancy dalam vessel traffic service equipment.
+                            </li>
+                            <li>
+                                <strong>IEC 61508 - Functional Safety</strong><br>
+                                <a href="https://www.iec.ch/" target="_blank">iec.ch</a><br>
+                                International standard untuk functional safety dalam industrial systems.
+                            </li>
+                            <li>
+                                <strong>DNV Rules for Classification - Redundancy</strong><br>
+                                <a href="https://www.dnv.com/" target="_blank">dnv.com</a><br>
+                                Classification rules untuk redundancy requirements dalam ship systems.
+                            </li>
+                        </ul>
+                    `
+                },
+                'fallback': {
+                    title: '🔧 Manual Fallback Mode',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Kemampuan untuk complete manual override dari autonomous systems, memungkinkan human operators mengambil alih kendali penuh dalam situasi emergency atau anomali.</p>
+                        
+                        <h3>🌍 Standar & Referensi</h3>
+                        <ul>
+                            <li>
+                                <strong>IMO Guidelines on Maritime Autonomous Surface Ships</strong><br>
+                                <a href="https://www.imo.org/" target="_blank">imo.org</a><br>
+                                IMO guidelines yang menekankan pentingnya human override capabilities.
+                            </li>
+                            <li>
+                                <strong>SOLAS Chapter V - Safety of Navigation</strong><br>
+                                <a href="https://www.imo.org/" target="_blank">imo.org</a><br>
+                                International regulations untuk navigation safety termasuk manual control.
+                            </li>
+                            <li>
+                                <strong>Human-Machine Interface Standards - ISO 11064</strong><br>
+                                <a href="https://www.iso.org/" target="_blank">iso.org</a><br>
+                                Standards untuk design of control centres dan manual intervention.
+                            </li>
+                        </ul>
+                    `
+                },
+                'cyber': {
+                    title: '🛡️ Cyber Defense Layer',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Sistem pertahanan siber berlapis (defense-in-depth) untuk melindungi infrastruktur maritime dari cyber threats, hacking, malware, dan serangan siber lainnya.</p>
+                        
+                        <h3>🌍 Standar & Referensi</h3>
+                        <ul>
+                            <li>
+                                <strong>BIMCO Guidelines on Cyber Security Onboard Ships</strong><br>
+                                <a href="https://www.bimco.org/" target="_blank">bimco.org</a><br>
+                                Industry guidelines untuk maritime cyber security best practices.
+                            </li>
+                            <li>
+                                <strong>NIST Cybersecurity Framework</strong><br>
+                                <a href="https://www.nist.gov/" target="_blank">nist.gov</a><br>
+                                Comprehensive framework untuk managing cybersecurity risks.
+                            </li>
+                            <li>
+                                <strong>IEC 62443 - Industrial Automation Security</strong><br>
+                                <a href="https://www.iec.ch/" target="_blank">iec.ch</a><br>
+                                International standards untuk cyber security dalam industrial control systems.
+                            </li>
+                            <li>
+                                <strong>ENISA - Maritime Cyber Security</strong><br>
+                                <a href="https://www.enisa.europa.eu/" target="_blank">enisa.europa.eu</a><br>
+                                European agency guidelines untuk maritime sector cyber security.
+                            </li>
+                        </ul>
+                    `
+                },
+                'audit': {
+                    title: '📊 AI Audit & Logging',
+                    body: `
+                        <h3>📖 Deskripsi</h3>
+                        <p>Sistem audit komprehensif untuk tracking semua AI decisions, system events, user actions, dan anomalies untuk transparency, accountability, dan forensic analysis.</p>
+                        
+                        <h3>🌍 Standar & Referensi</h3>
+                        <ul>
+                            <li>
+                                <strong>ISO/IEC 27001 - Information Security Management</strong><br>
+                                <a href="https://www.iso.org/" target="_blank">iso.org</a><br>
+                                International standard untuk information security termasuk logging dan monitoring.
+                            </li>
+                            <li>
+                                <strong>GDPR - General Data Protection Regulation</strong><br>
+                                <a href="https://gdpr.eu/" target="_blank">gdpr.eu</a><br>
+                                EU regulation dengan requirements untuk audit trails dan data accountability.
+                            </li>
+                            <li>
+                                <strong>NIST SP 800-92 - Guide to Computer Security Log Management</strong><br>
+                                <a href="https://csrc.nist.gov/" target="_blank">csrc.nist.gov</a><br>
+                                Comprehensive guide untuk log management dan analysis.
+                            </li>
+                            <li>
+                                <strong>IEEE Standards for AI Transparency</strong><br>
+                                <a href="https://standards.ieee.org/" target="_blank">standards.ieee.org</a><br>
+                                Standards untuk transparency dan accountability dalam AI systems.
+                            </li>
+                        </ul>
+                    `
+                }
+            };
+            
+            title.innerHTML = content[type].title;
+            body.innerHTML = content[type].body;
+            modal.style.display = "block";
+        }
+        
+        function closeModal() {
+            var modal = document.getElementById("myModal");
+            modal.style.display = "none";
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            var modal = document.getElementById("myModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
